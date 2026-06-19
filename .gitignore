@@ -1,0 +1,19 @@
+# 环境变量（含 API Key）
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# 本地数据（教材 PDF、课件、生成的复习资料全文）
+data/main/
+data/summary/*.md
+!data/summary/.gitkeep
+
+# IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp

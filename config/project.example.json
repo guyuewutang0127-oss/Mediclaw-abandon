@@ -1,0 +1,44 @@
+{
+  "project": {
+    "name": "MediClaw",
+    "version": "1.0.0",
+    "description": "基于 Karpathy Wiki 架构的医学生跨学科复习知识库（设计稿）",
+    "created": "2026-04-15"
+  },
+  "architecture": {
+    "type": "karpathy-wiki",
+    "layers": [
+      "data/main - 原始资料层（仅本地，不提交 Git）",
+      "编译层 - Kimi Code API 预处理",
+      "data/summary - 生成内容层",
+      "查询层 - OpenClaw + 本地 Ollama",
+      "用户层 - 飞书机器人（可选）"
+    ]
+  },
+  "subjects": {
+    "内科学": {
+      "status": "active",
+      "main_path": "${PROJECT_ROOT}/data/main/内科学",
+      "summaries_path": "${PROJECT_ROOT}/data/summary/内科学",
+      "reviewed": false
+    }
+  },
+  "llm": {
+    "local": {
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "endpoint": "http://localhost:11434"
+    },
+    "remote": {
+      "provider": "kimi",
+      "model": "kimi-k2.5",
+      "api_key_env": "KIMI_API_KEY"
+    }
+  },
+  "output": {
+    "summary_format": "markdown",
+    "link_format": "json",
+    "citation_required": true,
+    "citation_format": "[来源: 教材PXX]"
+  }
+}

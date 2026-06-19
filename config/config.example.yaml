@@ -1,0 +1,40 @@
+# MediClaw 配置示例（公开仓库用）
+# 复制为 config.local.yaml 并填入本地路径，勿提交 config.local.yaml
+
+project:
+  name: "MediClaw"
+  version: "2.0"
+  description: "医学生跨学科复习知识库机器人"
+
+paths:
+  base: "${PROJECT_ROOT}"
+  main: "${PROJECT_ROOT}/data/main"       # 本地：课本/课件（不纳入 Git）
+  summary: "${PROJECT_ROOT}/data/summary"
+  link: "${PROJECT_ROOT}/data/link"
+  feedback: "${PROJECT_ROOT}/data/feedback"
+  scripts: "${PROJECT_ROOT}/scripts"
+  logs: "${PROJECT_ROOT}/logs"
+  temp: "${PROJECT_ROOT}/temp"
+  config: "${PROJECT_ROOT}/config"
+
+subjects:
+  clinical:
+    - name: "中医学"
+      folder: "中医学"
+    - name: "儿科学"
+      folder: "儿科学"
+    - name: "内科学"
+      folder: "内科学"
+    - name: "外科学"
+      folder: "外科学"
+    - name: "妇产科学"
+      folder: "妇产科学"
+    - name: "五官学"
+      folder: "五官学"
+
+classification:
+  textbook:
+    - pattern: "第10版|第9版"
+      min_size_mb: 20
+  exercise:
+    patterns: ["考试题", "试题", "习题", "练习", "题库"]
